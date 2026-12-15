@@ -135,8 +135,10 @@ python apa7_turbo_engine.py --batch-size 10 --workers 4
 ## 🛠️ Requisitos e Instalación
 
 ### Requisitos
-- **Python 3.10 o superior** (Windows, Linux o macOS; el lanzador `.bat` está optimizado para Windows).
-- Dependencias listadas en `requirements.txt`: `lxml`, `psutil` y `python-docx`.
+- **Python 3.10 o superior** (en Windows, al instalar Python recuerda marcar la casilla **"Add python.exe to PATH"** para que `Formatear_APA7.bat` y la terminal lo detecten automáticamente).
+- Dependencias base en `requirements.txt`: `lxml`, `psutil` y `python-docx`.
+- **Opcionales (solo para el modo 2x1 con hojas de cálculo):** `openpyxl` y/o `pandas` si tus scripts o asistente IA leen archivos `.xlsx` desde `insumos/` (`pip install openpyxl pandas`).
+- **Visor de documentos:** **Microsoft Word** o **LibreOffice Writer** para abrir y revisar los archivos `.docx` generados.
 
 ### Instalación paso a paso
 
