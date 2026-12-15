@@ -2,6 +2,11 @@
 
 **Sistema modular multi-núcleo de ultra-alto rendimiento para formatear documentos Word (`.docx`) bajo Normas APA 7.ª edición**, con soporte para portada visual a página completa (0 cm de margen), limpieza estructural, reordenamiento automático de secciones, índice condicional y procesamiento paginado por lotes.
 
+> [!IMPORTANT]
+> **Importante: qué hace el motor solo vs. qué requiere IA o script externo**
+> - **`apa7_turbo_engine.py` y `Formatear_APA7.bat` NO redactan textos ni leen `insumos/` por sí solos.** Su única función es tomar archivos `.docx` **ya existentes** en `trabajos_entrada/` (o arrastrados sobre el `.bat`) y aplicarles formato APA 7.ª edición + portada visual opcional.
+> - La carpeta **`insumos/`** está pensada exclusivamente para alimentar un **asistente IA** (Antigravity, Cline, ChatGPT, Claude, etc.) o un **script externo propio** que primero redacte y genere los borradores `.docx` dentro de `trabajos_entrada/` (**Flujo 2x1**).
+
 ---
 
 ## 🧠 ¿Qué es `APA7 Turbo Suite` y cómo funciona por dentro?
@@ -81,8 +86,25 @@ El flujo más rápido de principio a fin: pasas de datos crudos a entregas final
 
 1. Coloca tu materia prima (Excel, imágenes, PDFs, apuntes) en **`insumos/`**.
 2. *(Opcional)* Coloca tu portada visual (`.png`/`.jpg`) en **`caratula_entrada/`**.
-3. Pide a tu asistente IA o ejecuta tu script generador para crear los borradores `.docx` en **`trabajos_entrada/`** y encadenar al final `python apa7_turbo_engine.py`.
-4. Recoge los documentos terminados con portada y Normas APA 7.ª edición en **`trabajos_listos_APA7/`**.
+3. **Detalla explícitamente qué contenido y estructura necesitas** antes de pedirle a la IA (Antigravity, Cline, Claude, ChatGPT, etc.) o a tu script que genere los borradores: indica si requieres **tablas comparativas, cálculo de porcentajes, gráficos, cuadros de datos, secciones específicas, extensión aproximada o anexos con imágenes**, ya que la IA construye el contenido únicamente con base en tus instrucciones antes de que `apa7_turbo_engine.py` lo formatee.
+4. Ejecuta la generación en **`trabajos_entrada/`** y encadena al final `python apa7_turbo_engine.py`.
+5. Recoge los documentos terminados con portada y Normas APA 7.ª edición en **`trabajos_listos_APA7/`**.
+
+#### 📋 Prompt modelo listo para copiar y pegar (Flujo 2x1)
+
+```text
+Analiza los archivos ubicados en la carpeta insumos/ y genera el/los borrador(es) .docx dentro de trabajos_entrada/.
+
+ANTES DE REDACTAR, cumple exactamente con estos requisitos de contenido y estructura:
+- Tema / tipo de documento: [Ej.: Informe de práctica de laboratorio / Ensayo analítico / Reporte financiero]
+- Secciones obligatorias: [Ej.: Introducción, Objetivos, Marco Teórico, Metodología, Resultados, Conclusión, Referencias, Anexos]
+- Extensión aproximada y tono: [Ej.: ~5 páginas, redacción directa universitaria, sin relleno ni frases cliché de IA]
+- Elementos obligatorios a incluir: [Especifica con detalle todo lo que necesitas: tablas comparativas, cálculo de porcentajes o promedios, gráficos, cuadros de datos exactos del Excel, listas de control, etc.]
+- Anexos visuales: [Ej.: Inspecciona las imágenes en insumos/, ubícalas en la sección/anexo que corresponda con rótulo Figura 1, Figura 2 y pie descriptivo en cursiva]
+- Referencias: [Ej.: Incluye únicamente las fuentes reales proporcionadas en insumos/ o la cita institucional correspondiente]
+
+Una vez generados los .docx en trabajos_entrada/, ejecuta `python apa7_turbo_engine.py` para aplicar automáticamente la portada de caratula_entrada/ y todas las Normas APA 7.ª edición en trabajos_listos_APA7/.
+```
 
 ---
 

@@ -45,6 +45,17 @@ if not %errorlevel%==0 (
 
 if "%~1"=="" (
     echo [MODO CARPETAS] Buscando documentos en trabajos_entrada\ ^(portada opcional en caratula_entrada\^)...
+    dir /b "%BASE_DIR%trabajos_entrada\*.docx" >nul 2>nul
+    if errorlevel 1 (
+        echo.
+        echo [AVISO] La carpeta trabajos_entrada\ esta vacia.
+        echo Coloca tus archivos .docx en trabajos_entrada\ antes de ejecutar Formatear_APA7.bat
+        echo ^(o arrastra tus archivos .docx directamente encima de este lanzador^).
+        echo Nota: Este lanzador solo aplica formato APA 7 a .docx existentes; no redacta textos desde insumos\.
+        echo.
+        pause
+        exit /b 0
+    )
     %PY_CMD% "%BASE_DIR%apa7_turbo_engine.py"
 ) else (
     %PY_CMD% "%BASE_DIR%apa7_turbo_engine.py" %*
