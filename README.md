@@ -1,6 +1,6 @@
 # ⚡ APA7 Turbo Suite
 
-**Sistema modular multi-núcleo de ultra-alto rendimiento para formatear documentos Word (`.docx`) bajo Normas APA 7.ª edición**, con soporte para portada visual a página completa (0 cm de margen), limpieza estructural, reordenamiento automático de secciones, índice condicional y procesamiento paginado por lotes.
+**Sistema modular multi-núcleo de ultra-alto rendimiento y multipropósito para formatear cualquier documento Word (`.docx`) que exija Normas APA 7.ª edición**, sin importar la carrera o disciplina: sirve para **ensayos universitarios, tesis, anteproyectos, artículos o estudios científicos, informes de laboratorio, prácticas preprofesionales y reportes técnicos**, con soporte para portada visual a página completa (0 cm de margen), limpieza estructural, reordenamiento automático de secciones, índice condicional y procesamiento paginado por lotes.
 
 > [!IMPORTANT]
 > **Importante: qué hace el motor solo vs. qué requiere IA o script externo**
