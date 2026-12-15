@@ -1,0 +1,24 @@
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Carpetas de trabajo e insumos personales (se conserva solo .gitkeep)
+caratula_entrada/*
+!caratula_entrada/.gitkeep
+
+insumos/*
+!insumos/.gitkeep
+
+trabajos_entrada/*
+!trabajos_entrada/.gitkeep
+
+trabajos_listos_APA7/*
+!trabajos_listos_APA7/.gitkeep
+
+# Archivos temporales de Office y sistema
+~$*.docx
+~$*.xlsx
+Thumbs.db
+.DS_Store
